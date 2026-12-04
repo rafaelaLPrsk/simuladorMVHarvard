@@ -143,3 +143,11 @@ stp
 * **Montador:** identifica comandos desconhecidos na Etapa 1 e registra referências externas na tabela de `USO`.
 * **Ligador:** valida limite máximo de 256 instruções, bloqueia símbolos definidos mais de uma vez e acusa erro para símbolos externos não encontrados.
 * **Máquina Virtual:** protege contra divisão por zero e opcodes inválidos durante a execução.
+
+## Modularização e Uso de Arquivos `.h` (Bibliotecas Próprias)
+
+Para manter o código organizado e evitar um único arquivo gigante, o projeto foi dividido em **módulos independentes** que funcionam como bibliotecas próprias em C:
+
+* **Arquivos `.h` (*Headers* / Cabeçalhos):** funcionam como o "cardápio" de cada módulo. Eles declaram apenas a assinatura das funções públicas (`montar`, `ligar` e `executar_mv`) para que o `main.c` saiba que elas existem e quais parâmetros esperam.
+* **Arquivos `.c` (Implementação):** guardam a lógica real de cada etapa. As funções e variáveis internas de cada módulo usam o modificador `static`, ficando encapsuladas (privadas) dentro do próprio arquivo para evitar conflitos de nomes na compilação.
+* **Integração no `main.c`:** o arquivo principal importa os cabeçalhos locais usando aspas (`#include "MONTADOR.h"`, `#include "LIGADOR.h"`, `#include "MV.h"`), da mesma forma que se importa uma biblioteca padrão como `<stdio.h>`. Na hora de compilar, o `gcc` une todos os `.c` em um único executável.
