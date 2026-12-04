@@ -95,12 +95,44 @@ No Windows (PowerShell / CMD):
 
 **`TESTEmod1.asm`** — lê dois números, soma e salta para um rótulo externo:
 ```asm
+// Le A (mem 0) e B (mem 1)
+in 0
+in 1
+mv 0 0
+mv 1 1
 
+// Se A == B, salta para IGUAIS (no mod2)
+beq 0 1 IGUAIS
+
+// Calcula diferenca: r0 = A - B
+sub 0 1
+
+// Se r0 > 0 (A > B), salta para MAIOR (no mod2)
+bgt 0 MAIOR
+
+// Se r0 < 0 (A < B), salta para MENOR (interno no mod1)
+blt 0 MENOR
+
+MENOR:
+st 0 2
+out 2
+br FIM
 
 ```
 
 **`TESTEmod2.asm`** — exibe o resultado e encerra:
 ```asm
+IGUAIS:
+out 0
+br FIM
+
+MAIOR:
+st 0 2
+out 2
+br FIM
+
+FIM:
+stp
 
 ```
 
