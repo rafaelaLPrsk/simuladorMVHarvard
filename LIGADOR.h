@@ -1,0 +1,1 @@
+void ligar(char obj1[], char obj2[], char arquivo_saida[]);

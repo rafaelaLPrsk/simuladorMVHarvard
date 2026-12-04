@@ -1,0 +1,1 @@
+void montar(char arquivo_entrada[], char arquivo_saida[]);
