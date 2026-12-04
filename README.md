@@ -106,7 +106,7 @@ No Windows (PowerShell / CMD):
 
 ---
 
-
+## Validações e Tratamento de Erros
 
 * **Montador:** identifica comandos desconhecidos na Etapa 1 e registra referências externas na tabela de `USO`.
 * **Ligador:** valida limite máximo de 256 instruções, bloqueia símbolos definidos mais de uma vez e acusa erro para símbolos externos não encontrados.
