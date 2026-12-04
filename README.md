@@ -149,5 +149,5 @@ stp
 Para manter o código organizado e evitar um único arquivo gigante, o projeto foi dividido em **módulos independentes** que funcionam como bibliotecas próprias em C:
 
 * **Arquivos `.h`(Cabeçalho):** Eles declaram apenas a assinatura das funções públicas (`montar`, `ligar` e `executar_mv`) para que o `main.c` saiba que elas existem e quais parâmetros esperam.
-* **Arquivos `.c` (Implementação):** guardam a lógica real de cada etapa. As funções e variáveis internas de cada módulo usam o modificador `static`, ficando encapsuladas (privadas) dentro do próprio arquivo para evitar conflitos de nomes na compilação.
-* **Integração no `main.c`:** o arquivo principal importa os cabeçalhos locais (`#include "MONTADOR.h"`, `#include "LIGADOR.h"`, `#include "MV.h"`), da mesma forma que se importa uma biblioteca padrão como `<stdio.h>`. Na hora de compilar, o `gcc` une todos os `.c` em um único executável.
+* **Arquivos `.c` (Implementação):** guardam a lógica real de cada etapa. As funções e variáveis internas de cada módulo usam o modificador `static`, ficando encapsuladas dentro do próprio arquivo para evitar conflitos de nomes na compilação.
+* **Integração no `main.c`:** o arquivo principal importa os cabeçalhos locais (`#include "MONTADOR.h"`, `#include "LIGADOR.h"`, `#include "MV.h"`), da mesma forma que se importa uma biblioteca padrão. Na hora de compilar, o `gcc` une todos os `.c` em um único executável.
